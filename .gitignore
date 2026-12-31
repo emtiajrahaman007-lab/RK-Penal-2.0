@@ -1,0 +1,10 @@
+# Android build outputs & synced web assets
+android/.gradle/
+android/local.properties
+android/app/build/
+android/app/src/main/assets/www/
+
+# Local / OS files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.rk.aimlab'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.rk.aimlab'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+        }
+        release {
+            minifyEnabled false
+            // Signed with the auto-generated debug key so the APK is directly installable.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Bundle the installable web app into assets/www at every build — fully offline.
+tasks.register('syncWebApp', Copy) {
+    from '../../aim-lab'
+    into 'src/main/assets/www'
+    exclude 'tools/**'
+}
+preBuild.dependsOn 'syncWebApp'

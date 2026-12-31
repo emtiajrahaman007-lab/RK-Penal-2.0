@@ -1,0 +1,18 @@
+{
+  "name": "RK Aim Lab — AutoAimController Demo",
+  "short_name": "RK Aim Lab",
+  "description": "Playable aim-assist trainer built from AutoAimController.cs with live tuning and Unity package export.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#070b12",
+  "theme_color": "#080d16",
+  "categories": ["games", "utilities", "education"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

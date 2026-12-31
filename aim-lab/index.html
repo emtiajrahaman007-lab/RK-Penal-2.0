@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d16" />
+  <meta name="description" content="RK Aim Lab — an installable, playable aim-assist trainer built from your AutoAimController.cs Unity script, with live tuning and Unity package export." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RK Aim Lab" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>RK Aim Lab — AutoAimController Demo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2" opacity=".45"/>
+            <circle cx="20" cy="20" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 2v9M20 29v9M2 20h9M29 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <div>
+          <h1>RK AIM LAB</h1>
+          <p>AutoAimController.cs · playable demo &amp; Unity exporter</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="btn btn-primary" hidden>
+          <span aria-hidden="true">⬇</span> Install App
+        </button>
+        <button id="pauseBtn" class="btn btn-ghost" title="Pause simulation">Pause</button>
+        <button id="resetBtn" class="btn btn-ghost" title="Reset score and targets">Reset</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="arena-pane" aria-label="Aim trainer arena">
+        <div class="arena-wrap" id="arenaWrap">
+          <canvas id="arena"></canvas>
+
+          <div class="hud hud-tl">
+            <div class="hud-row"><span>SCORE</span><strong id="statScore">0</strong></div>
+            <div class="hud-row"><span>HITS</span><strong id="statHits">0 / 0</strong></div>
+            <div class="hud-row"><span>ACCURACY</span><strong id="statAcc">0%</strong></div>
+            <div class="hud-row"><span>KILLS</span><strong id="statKills">0</strong></div>
+          </div>
+
+          <div class="hud hud-tr" id="targetPanel">
+            <div class="hud-title">CURRENT TARGET</div>
+            <div class="hud-row"><span id="targetName">—</span><strong id="targetHp"></strong></div>
+            <div class="hud-row"><span>ANGLE</span><strong id="targetAngle">—</strong></div>
+            <div class="hud-row"><span>DISTANCE</span><strong id="targetDist">—</strong></div>
+            <div class="hud-row"><span>LINE OF SIGHT</span><strong id="targetLos">—</strong></div>
+          </div>
+
+          <div class="hud hud-bl" id="controlsHint">
+            Move pointer / drag to aim · Click, hold or <kbd>Space</kbd> to fire · <kbd>Tab</kbd> toggle assist
+          </div>
+
+          <button id="fireBtn" class="fire-btn" aria-label="Fire weapon">
+            <span>FIRE</span>
+          </button>
+
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quickbar" role="toolbar" aria-label="Quick toggles">
+          <button id="qEnabled" class="chip active">Assist: ON</button>
+          <button id="qLock" class="chip active">Lock-On</button>
+          <button id="qAutoFire" class="chip">Auto-Fire: OFF</button>
+          <button id="qLos" class="chip active">Line of Sight: ON</button>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="tune" role="tab" aria-selected="true">Tune</button>
+          <button class="tab" data-tab="export" role="tab" aria-selected="false">Export</button>
+          <button class="tab" data-tab="guide" role="tab" aria-selected="false">Install &amp; Guide</button>
+        </nav>
+
+        <div class="tab-content active" id="tab-tune" role="tabpanel">
+          <div class="section-head">
+            <h2>Parameters</h2>
+            <span class="badge">Serialized fields</span>
+          </div>
+          <div class="presets" id="presets"></div>
+          <div id="controls"></div>
+          <div class="section-head sub">
+            <h2>Unity Events</h2>
+            <span class="badge">Live log</span>
+          </div>
+          <div class="event-log" id="eventLog"></div>
+        </div>
+
+        <div class="tab-content" id="tab-export" role="tabpanel">
+          <div class="section-head">
+            <h2>Take it into Unity</h2>
+            <span class="badge">Ready to import</span>
+          </div>
+          <p class="lead">
+            Your current slider values are baked into the generated
+            <code>AutoAimController.cs</code> and packed into a real
+            <code>.unitypackage</code> with a one-click demo scene builder.
+          </p>
+          <div class="export-actions">
+            <button id="downloadPackage" class="btn btn-primary btn-block">⬇ Download .unitypackage</button>
+            <button id="downloadScript" class="btn btn-outline btn-block">⬇ Download AutoAimController.cs</button>
+            <button id="copyScript" class="btn btn-ghost btn-block">Copy C# to clipboard</button>
+            <a class="btn btn-ghost btn-block" href="./assets/RK-AimLab.unitypackage" download>Prebuilt package (default values)</a>
+          </div>
+          <div class="package-list">
+            <div class="pkg-title">Inside the package</div>
+            <ul>
+              <li><code>Assets/RK Aim Lab/AutoAimController.cs</code> — your script with tuned defaults</li>
+              <li><code>Assets/RK Aim Lab/AutoAimDemoSetup.cs</code> — <em>RK Aim Lab → Create Demo Scene</em> menu item</li>
+              <li><code>Assets/RK Aim Lab/DemoWeapon.cs</code> — sample fire hook wired to UnityEvents</li>
+              <li><code>Assets/RK Aim Lab/README.md</code> — step-by-step setup</li>
+            </ul>
+          </div>
+          <div class="code-preview">
+            <div class="code-head"><span>Generated defaults</span><button id="toggleCode" class="link-btn">Show / hide</button></div>
+            <pre id="codePreview"></pre>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-guide" role="tabpanel">
+          <div class="section-head">
+            <h2>Install this app</h2>
+            <span class="badge">Android &amp; PC</span>
+          </div>
+          <div class="guide-card">
+            <h3>Android (APK-like install)</h3>
+            <ol>
+              <li>Open this app in <strong>Chrome</strong> on your phone.</li>
+              <li>Tap <strong>⋮ → Install app</strong> (or <strong>Add to Home screen</strong>).</li>
+              <li>Chrome installs a standalone <strong>WebAPK</strong> — it gets its own launcher icon, runs fullscreen and works offline.</li>
+            </ol>
+            <p class="muted">Want a classic signed <code>.apk</code> file? The <code>android/</code> folder in this repo is a complete native WebView project. Build it with Android Studio or the included GitHub Actions workflow (<code>.github/workflows/build-apk.yml</code>).</p>
+          </div>
+          <div class="guide-card">
+            <h3>Windows / macOS</h3>
+            <ol>
+              <li>Open in Chrome or Edge.</li>
+              <li>Click the <strong>install</strong> icon in the address bar (or ⋮ → <strong>Install RK Aim Lab</strong>).</li>
+              <li>It launches as a standalone desktop window, offline-capable.</li>
+            </ol>
+          </div>
+          <div class="section-head sub">
+            <h2>Use in your Unity game</h2>
+          </div>
+          <div class="guide-card">
+            <ol>
+              <li>Download <code>.unitypackage</code> from the <strong>Export</strong> tab.</li>
+              <li>In Unity: <strong>Assets → Import Package → Custom Package…</strong> and select it.</li>
+              <li>Run <strong>RK Aim Lab → Create Demo Scene</strong> to generate layers, player, cover, targets and a wired weapon.</li>
+              <li>Or drop <code>AutoAimController.cs</code> onto your own player/camera rig, set <code>enemyLayer</code> &amp; <code>obstacleLayer</code>, and wire <code>onFireDown</code> / <code>onFireUp</code> to your weapon.</li>
+            </ol>
+            <p class="muted">Only UnityEngine physics is used — scene colliders in your own game. No memory reading, process injection or external automation.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
