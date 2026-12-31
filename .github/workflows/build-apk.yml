@@ -8,6 +8,9 @@ on:
       - 'android/**'
       - '.github/workflows/build-apk.yml'
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -47,3 +50,17 @@ jobs:
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish installable APK on this branch
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk dist/RK-AimLab.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f dist/RK-AimLab.apk
+          if git diff --cached --quiet; then
+            echo "APK already up to date"
+          else
+            git commit -m "Publish RK Aim Lab Android APK"
+            git push origin HEAD:"${{ github.ref_name }}"
+          fi
