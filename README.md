@@ -2,14 +2,14 @@
 
 `AutoAimController.cs` (your Unity C# aim-assist script) ke base kore baniyeche ekta **playable, installable app**. Eta te script-er shob logic (`AcquireBestTarget`, `HasLineOfSight`, `DirectionTo`, `ApplySoftAssist`, `onTargetChanged`, `onFireDown`, `onFireUp`) exactly port kora hoyeche ekta live aim-trainer demo-e — ar demo-r settings diye ami customized C# script + real `.unitypackage` generate korte paro.
 
-> **Ready APK:** `dist/RK-AimLab.apk` — ekta **signed, installable Android APK** (debug key-e signed, offline WebView shell, `com.rk.aimlab`). Phone-e copy kore tap kore install korte paro ("Install unknown apps" allow korle hobe). Chaile Chrome diye WebAPK hishabebao install korte paro, ba nijer key diye `android/` project theke nije build korte paro.
+> **Ready APK:** `releases/RK-AimLab.apk` — ekta **signed, installable Android APK** (debug key-e signed, offline WebView shell, `com.rk.aimlab`). Phone-e copy kore tap kore install korte paro ("Install unknown apps" allow korle hobe). Chaile Chrome diye WebAPK hishabebao install korte paro, ba nijer key diye `android/` project theke nije build korte paro.
 
 ---
 
 ## 📱 Android-e install kora (APK / app icon)
 
 ### Option 0 — Direct APK
-`dist/RK-AimLab.apk` file-ta phone-e pathao / download koro → tap kore install koro. APK-ta samputi **offline** chole; kono internet lagbe na.
+`releases/RK-AimLab.apk` file-ta phone-e pathao / download koro → tap kore install koro. APK-ta samputi **offline** chole; kono internet lagbe na.
 
 ### Option A — Taratari (Chrome WebAPK)
 1. Ei app-ta Android Chrome-e khulo (live preview link ba GitHub Pages).
@@ -61,7 +61,7 @@ Script-ta shudhu `UnityEngine` physics (nijer scene-er collider) use kore — ko
 | `aim-lab/assets/AutoAimController.cs` | Tomar original file (unchanged) |
 | `aim-lab/assets/RK-AimLab.unitypackage` | Prebuilt Unity package (default values) |
 | `aim-lab/tools/` | Icon generator, package builder, engine tests |
-| `dist/RK-AimLab.apk` | Ready-to-install signed Android APK |
+| `releases/RK-AimLab.apk` | Ready-to-install signed Android APK |
 | `android/` | Native offline WebView Android project -> APK |
 | `.github/workflows/build-apk.yml` | GitHub Actions APK builder |
 | `index.html`, `dashboard.html`, `admin.html`, `firebase-config.js`, `google-services.json` | Original RK Panel files — unchanged |

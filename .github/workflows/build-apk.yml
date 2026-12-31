@@ -53,8 +53,8 @@ jobs:
 
       - name: Publish installable APK on this branch
         run: |
-          mkdir -p dist
-          cp android/app/build/outputs/apk/release/app-release.apk dist/RK-AimLab.apk
+          mkdir -p releases
+          cp android/app/build/outputs/apk/release/app-release.apk releases/RK-AimLab.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f dist/RK-AimLab.apk
